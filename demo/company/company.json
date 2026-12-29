@@ -1,0 +1,27 @@
+{
+  "name": "Minh An",
+  "people": [
+    { "email": "director@minhan.example", "name": "Nguyen Minh Duc", "audiences": ["hr", "finance", "board"] },
+    { "email": "hr@minhan.example", "name": "Vu Thanh Mai", "manager": "director@minhan.example", "audiences": ["hr"] },
+    { "email": "lead@minhan.example", "name": "Pham Quoc Bao", "manager": "director@minhan.example" },
+    { "email": "engineer@minhan.example", "name": "Tran Van Nam", "manager": "lead@minhan.example" },
+    { "email": "sales@minhan.example", "name": "Le Thu Ha", "manager": "director@minhan.example" }
+  ],
+  "agents": [
+    { "name": "Knowledge Agent", "kind": "knowledge", "description": "Answers questions about company processes and documents.", "owner": "lead@minhan.example", "audiences": ["general", "hr", "finance", "board"] },
+    { "name": "HR Agent", "kind": "hr", "description": "Answers questions about HR policy and your leave days.", "owner": "hr@minhan.example", "audiences": ["general", "hr"] },
+    { "name": "Finance Agent", "kind": "finance", "description": "Finds numbers in financial reports and names the cell.", "owner": "director@minhan.example", "audiences": ["finance", "board"] }
+  ],
+  "channels": [
+    { "name": "engineering", "topic": "Code, releases and incidents", "members": ["lead@minhan.example", "engineer@minhan.example"], "agents": ["Knowledge Agent"] },
+    { "name": "sales", "topic": "Customers and contracts", "members": ["sales@minhan.example"], "agents": ["Knowledge Agent"] },
+    { "name": "hr-team", "topic": "HR and the director only", "private": true, "members": ["hr@minhan.example"], "agents": ["HR Agent"] }
+  ],
+  "messages": [
+    { "channel": "general", "author": "director@minhan.example", "body": "Welcome to the Minh An workspace. Mention an agent in a channel, or send it a direct message." },
+    { "channel": "general", "author": "hr@minhan.example", "body": "Reminder: unused leave days from last year expire on 31 March." },
+    { "channel": "engineering", "author": "lead@minhan.example", "body": "Release 4.2 goes to staging today. QA signs off tomorrow." },
+    { "channel": "engineering", "author": "engineer@minhan.example", "body": "The invoice export is fixed and covered by a test." },
+    { "channel": "sales", "author": "sales@minhan.example", "body": "Hoa Phat signed the renewal. The contract number is MA-2291." }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#e6e9ef" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Banyan" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Banyan</title>
+    <script>
+      // iOS zooms into any field whose text is under 16px. `maximum-scale=1` stops that zoom, and iOS still lets people
+      // pinch to zoom. Only on iOS: on Android it would block pinch zoom, and Android does not zoom into fields.
+      if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        var viewportMeta = document.querySelector('meta[name="viewport"]')
+        if (viewportMeta) viewportMeta.content += ', maximum-scale=1'
+      }
+      // Apply the stored appearance before first paint (default: the system theme) to avoid a flash. lib/theme.tsx owns it later.
+      var theme = localStorage.getItem('theme')
+      var root = document.documentElement
+      root.classList.toggle('dark', theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+      root.toggleAttribute('data-flat', localStorage.getItem('banyan:style') !== '3d')
+      root.toggleAttribute('data-floating', localStorage.getItem('banyan:nav-style') === 'floating')
+      root.dataset.font = localStorage.getItem('banyan:font') || 'ibm-plex-sans'
+      root.dataset.textSize = localStorage.getItem('banyan:text-size') || 'default'
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- The first-load loader until the app starts (React replaces it with LoadingScreen, which looks the same and
+           keeps the same clock). SVG animation and style attributes only: the CSP allows no other inline script and
+           no <style> element. -->
+      <div role="status" aria-label="Loading" style="position: fixed; inset: 0; display: grid; place-items: center">
+        <svg viewBox="0 0 48 48" aria-hidden="true" width="56" height="56" opacity="0">
+          <animate attributeName="opacity" from="0" to="1" begin="0.4s" dur="0.2s" fill="freeze" />
+          <path fill="#8839ef" d="M9 5h30a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H22l-9 8v-8H9a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6z" />
+          <path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M14 16.5h20M14 25.5h11">
+            <animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite" />
+          </path>
+        </svg>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+.DS_Store
+/target/
+/data/
+/banyan
+.env.local
+node_modules
