@@ -263,7 +263,7 @@ func LoadCatalog(files fs.FS) ([]Migration, error) {
 		timestamp := len(version) == 14 && strings.HasPrefix(version, "20")
 		if !sequential && !timestamp {
 			return nil, fmt.Errorf("migration %s: a new migration needs a UTC timestamp version (YYYYMMDDHHMMSS). "+
-				"Make it with `just new-migration <name>`", name)
+				"Make it with `make new-migration name=<name>`", name)
 		}
 		if other, ok := byVersion[number]; ok {
 			return nil, fmt.Errorf("migration version %d appears more than once: %s and %s", number, other, name)

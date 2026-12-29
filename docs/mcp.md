@@ -10,7 +10,7 @@ command for each client below.
 
 ### Claude
 
-Start Banyan with `just dev`, then add the server:
+Start Banyan with `make dev`, then add the server:
 
 ```bash
 claude mcp add \
@@ -65,7 +65,7 @@ repository's development server, start it as follows:
 
 ```bash
 BANYAN_PUBLIC_ORIGIN=https://devbox.example.ts.net:18888 \
-BANYAN_DEV_API_PORT=18080 BANYAN_DEV_WEB_PORT=18888 just dev
+BANYAN_DEV_API_PORT=18080 BANYAN_DEV_WEB_PORT=18888 make dev
 ```
 
 Replace the hostname with your server's Tailscale hostname. Stop the old
@@ -177,7 +177,7 @@ The development watcher
 sets the public origin to the web port, and Vite proxies discovery and OAuth
 protocol routes without proxying the `/oauth/consent` React page.
 
-With `just dev`, use **http://127.0.0.1:8888/mcp**. Use the same host
+With `make dev`, use **http://127.0.0.1:8888/mcp**. Use the same host
 throughout the connection; `localhost` and `127.0.0.1` have different cookies and
 origins. Restart an already-running dev command after changing its port or origin.
 

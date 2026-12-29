@@ -15,7 +15,7 @@ async function api<T>(page: Page, path: string, method = 'GET', body?: unknown):
 
 async function bootstrapOwner(page: Page) {
   const setupUrl = process.env.BANYAN_SETUP_URL
-  if (!setupUrl) throw new Error('BANYAN_SETUP_URL must be provided by just e2e')
+  if (!setupUrl) throw new Error('BANYAN_SETUP_URL must be provided by make e2e')
   await page.goto(setupUrl)
   await page.getByLabel('Your name').fill('Banyan Owner')
   await page.getByLabel('Email').fill('owner@banyan.test')
