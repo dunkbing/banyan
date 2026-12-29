@@ -12,7 +12,7 @@ export const demo = import.meta.env.VITE_DEMO === '1'
 
 const EXTRA_PATHS = [
   /^\/settings\/(?!members|roles)./,
-  /^\/profile\/(sessions|github|blocked|shortcuts|agentic|storage)/,
+  /^\/profile\/(sessions|github|blocked|shortcuts|storage)/,
   /^\/admin\/(?!users|audit|backups)./,
   /^\/(tasks-import|docs\/import)/,
 ]

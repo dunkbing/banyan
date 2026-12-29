@@ -59,8 +59,8 @@ test('everything below /chat is a full screen on a phone', () => {
 })
 
 test('a presentation keeps the main pages and leaves out setup and integration pages', () => {
-  const kept = ['/', '/chat', '/agents', '/tasks', '/docs', '/docs/files/1', '/settings', '/settings/members', '/settings/roles', '/profile', '/profile/appearance', '/admin', '/admin/users', '/admin/audit', '/admin/backups']
-  const left = ['/settings/webhooks', '/settings/github', '/settings/import', '/profile/agentic', '/admin/jobs', '/admin/chat', '/tasks-import/trello', '/docs/import/csv']
+  const kept = ['/', '/chat', '/agents', '/tasks', '/docs', '/docs/files/1', '/settings', '/settings/members', '/settings/roles', '/profile', '/profile/appearance', '/profile/agentic', '/admin', '/admin/users', '/admin/audit', '/admin/backups']
+  const left = ['/settings/webhooks', '/settings/github', '/settings/import', '/profile/sessions', '/admin/jobs', '/admin/chat', '/tasks-import/trello', '/docs/import/csv']
   expect(kept.filter(extraPath)).toEqual([])
   expect(left.filter(extraPath)).toEqual(left)
 })
